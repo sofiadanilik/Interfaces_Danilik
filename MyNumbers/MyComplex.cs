@@ -100,12 +100,30 @@ namespace MyNumbers
             if (b.re == 0 && b.im == 0)
                 throw new DivideByZeroException();
 
+            double scale = Math.Max(
+                Math.Abs(b.re),
+                Math.Abs(b.im));
+
+            int exponent = double.IsFinite(scale)
+                ? Math.ILogB(scale)
+                : 0;
+
+            double aReal = Math.ScaleB(re, -exponent);
+            double aImaginary = Math.ScaleB(im, -exponent);
+
+            double bReal = Math.ScaleB(b.re, -exponent);
+            double bImaginary = Math.ScaleB(b.im, -exponent);
+
             double denominator =
-                b.re * b.re + b.im * b.im;
+                bReal * bReal +
+                bImaginary * bImaginary;
 
             return new MyComplex(
-                (re * b.re + im * b.im) / denominator,
-                (im * b.re - re * b.im) / denominator);
+                (aReal * bReal +
+                 aImaginary * bImaginary) / denominator,
+
+                (aImaginary * bReal -
+                 aReal * bImaginary) / denominator);
         }
 
         public override string ToString()
