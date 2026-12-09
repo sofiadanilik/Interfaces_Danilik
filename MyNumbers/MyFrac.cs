@@ -2,7 +2,7 @@
 
 namespace MyNumbers
 {
-    public class MyFrac
+    public class MyFrac : IMyNumber<MyFrac>
     {
         private readonly BigInteger nom;
         private readonly BigInteger denom;
@@ -23,6 +23,37 @@ namespace MyNumbers
 
             this.nom = nom / gcd;
             this.denom = denom / gcd;
+        }
+
+        public MyFrac Add(MyFrac b)
+        {
+            return new MyFrac(
+                nom * b.denom + denom * b.nom,
+                denom * b.denom);
+        }
+
+        public MyFrac Subtract(MyFrac b)
+        {
+            return new MyFrac(
+                nom * b.denom - denom * b.nom,
+                denom * b.denom);
+        }
+
+        public MyFrac Multiply(MyFrac b)
+        {
+            return new MyFrac(
+                nom * b.nom,
+                denom * b.denom);
+        }
+
+        public MyFrac Divide(MyFrac b)
+        {
+            if (b.nom == 0)
+                throw new DivideByZeroException();
+
+            return new MyFrac(
+                nom * b.denom,
+                denom * b.nom);
         }
 
         public override string ToString()
