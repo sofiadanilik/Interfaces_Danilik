@@ -4,26 +4,53 @@
     {
         static void Main(string[] args)
         {
-            MyComplex a = new MyComplex(1, 3);
-            MyComplex b = new MyComplex(1, 6);
+            Console.WriteLine("Fraction constructors:");
 
-            Console.WriteLine("a = " + a);
-            Console.WriteLine("b = " + b);
+            Console.WriteLine(new MyFrac());
+            Console.WriteLine(new MyFrac(5));
+            Console.WriteLine(new MyFrac("6/8"));
+            Console.WriteLine(new MyFrac("-2/3"));
 
-            Console.WriteLine("Addition: " + a.Add(b));
-            Console.WriteLine("Subtraction: " + a.Subtract(b));
-            Console.WriteLine("Multiplication: " + a.Multiply(b));
-            Console.WriteLine("Division: " + a.Divide(b));
+            Console.WriteLine();
+
+            Console.WriteLine("Complex constructors:");
+
+            Console.WriteLine(new MyComplex());
+            Console.WriteLine(new MyComplex(5));
+            Console.WriteLine(new MyComplex("2-5i"));
+            Console.WriteLine(new MyComplex("-3+4i"));
+
+            Console.WriteLine();
+
+            Console.WriteLine("Invalid input testing:");
 
             try
             {
-                MyComplex zero = new MyComplex(0, 0);
-                Console.WriteLine(a.Divide(zero));
+                Console.WriteLine(new MyFrac("abc"));
             }
-            catch (DivideByZeroException)
+            catch (ArgumentException)
             {
-                Console.WriteLine("Error: division by zero");
+                Console.WriteLine("Invalid fraction");
             }
+
+            try
+            {
+                Console.WriteLine(new MyComplex("abc"));
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("Invalid complex number");
+            }
+
+            Console.WriteLine();
+
+            Console.WriteLine("ToString round-trip testing:");
+
+            MyFrac f = new MyFrac(3, 7);
+            Console.WriteLine(new MyFrac(f.ToString()));
+
+            MyComplex c = new MyComplex(2, -3);
+            Console.WriteLine(new MyComplex(c.ToString()));
         }
     }
 }

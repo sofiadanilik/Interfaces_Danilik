@@ -25,6 +25,35 @@ namespace MyNumbers
             this.denom = denom / gcd;
         }
 
+        public MyFrac() : this(0, 1)
+        {
+        }
+
+        public MyFrac(BigInteger nom) : this(nom, 1)
+        {
+        }
+
+        public MyFrac(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                throw new ArgumentException("Invalid fraction");
+
+            string[] parts = text.Split('/');
+
+            if (parts.Length != 2 ||
+                !BigInteger.TryParse(parts[0], out BigInteger n) ||
+                !BigInteger.TryParse(parts[1], out BigInteger d) ||
+                d == 0)
+            {
+                throw new ArgumentException("Invalid fraction");
+            }
+
+            MyFrac fraction = new MyFrac(n, d);
+
+            nom = fraction.nom;
+            denom = fraction.denom;
+        }
+
         public MyFrac Add(MyFrac b)
         {
             return new MyFrac(
