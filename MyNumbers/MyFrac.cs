@@ -2,7 +2,7 @@
 
 namespace MyNumbers
 {
-    public class MyFrac : IMyNumber<MyFrac>
+    public class MyFrac : IMyNumber<MyFrac>, IComparable<MyFrac>
     {
         private readonly BigInteger nom;
         private readonly BigInteger denom;
@@ -83,6 +83,17 @@ namespace MyNumbers
             return new MyFrac(
                 nom * b.denom,
                 denom * b.nom);
+        }
+
+        public int CompareTo(MyFrac? other)
+        {
+            if (other == null)
+                return 1;
+
+            BigInteger left = nom * other.denom;
+            BigInteger right = other.nom * denom;
+
+            return left.CompareTo(right);
         }
 
         public override string ToString()

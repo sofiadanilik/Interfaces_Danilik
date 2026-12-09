@@ -4,53 +4,50 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Fraction constructors:");
+            MyFrac a = new MyFrac(1, 3);
+            MyFrac b = new MyFrac(1, 2);
+            MyFrac c = new MyFrac(2, 6);
 
-            Console.WriteLine(new MyFrac());
-            Console.WriteLine(new MyFrac(5));
-            Console.WriteLine(new MyFrac("6/8"));
-            Console.WriteLine(new MyFrac("-2/3"));
+            Console.WriteLine("Comparison testing:");
 
-            Console.WriteLine();
+            Console.WriteLine("1/3 compared to 1/2: "
+                + a.CompareTo(b));
 
-            Console.WriteLine("Complex constructors:");
+            Console.WriteLine("1/2 compared to 1/3: "
+                + b.CompareTo(a));
 
-            Console.WriteLine(new MyComplex());
-            Console.WriteLine(new MyComplex(5));
-            Console.WriteLine(new MyComplex("2-5i"));
-            Console.WriteLine(new MyComplex("-3+4i"));
-
-            Console.WriteLine();
-
-            Console.WriteLine("Invalid input testing:");
-
-            try
-            {
-                Console.WriteLine(new MyFrac("abc"));
-            }
-            catch (ArgumentException)
-            {
-                Console.WriteLine("Invalid fraction");
-            }
-
-            try
-            {
-                Console.WriteLine(new MyComplex("abc"));
-            }
-            catch (ArgumentException)
-            {
-                Console.WriteLine("Invalid complex number");
-            }
+            Console.WriteLine("1/3 compared to 2/6: "
+                + a.CompareTo(c));
 
             Console.WriteLine();
 
-            Console.WriteLine("ToString round-trip testing:");
+            MyFrac[] fractions =
+            {
+                new MyFrac(3, 4),
+                new MyFrac(1, 3),
+                new MyFrac(-1, 2),
+                new MyFrac(2, 1),
+                new MyFrac(2, 6),
+                new MyFrac(0, 1),
+                new MyFrac(-3, 4)
+            };
 
-            MyFrac f = new MyFrac(3, 7);
-            Console.WriteLine(new MyFrac(f.ToString()));
+            Console.WriteLine("Before sorting:");
 
-            MyComplex c = new MyComplex(2, -3);
-            Console.WriteLine(new MyComplex(c.ToString()));
+            foreach (MyFrac fraction in fractions)
+            {
+                Console.WriteLine(fraction);
+            }
+
+            Array.Sort(fractions);
+
+            Console.WriteLine();
+            Console.WriteLine("After sorting:");
+
+            foreach (MyFrac fraction in fractions)
+            {
+                Console.WriteLine(fraction);
+            }
         }
     }
 }
