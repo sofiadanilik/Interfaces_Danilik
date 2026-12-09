@@ -4,7 +4,11 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            MyFrac a = new MyFrac(1, 3);
+            MyFrac b = new MyFrac(1, 6);
+
+            Console.WriteLine(a);
+            Console.WriteLine(b);
         }
     }
 }
